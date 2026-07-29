@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferretería El Progreso</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🛠️ Ferretería El Progreso</div>
+        <nav class="menu-principal">
+            <a href="#productos">Productos</a>
+            <a href="#categorias">Categorías</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#contacto">Contacto</a>
+            <button class="admin-btn" onclick="abrirAdmin()">⚙️ Administración</button>
+            <button class="carrito-btn" onclick="mostrarCarrito()">🛒 Carrito <span id="contador-cart">0</span></button>
+        </nav>
+        <button class="menu-mobile" onclick="toggleMenu()">☰</button>
+    </header>
+
+    <section class="hero">
+        <div class="hero-texto">
+            <small>Calidad, variedad y asesoría profesional</small>
+            <h1>Todo para tu obra y tu hogar</h1>
+            <p>Encuentra herramientas, tornillería, pintura y materiales con envíos rápidos en Tegucigalpa. Inventario y ventas administrados en tiempo real.</p>
+            <div class="hero-buscador">
+                <input type="text" id="buscador" placeholder="Ej. Martillo, Taladro, Pintura..." onkeyup="filtrarProductos()">
+                <button onclick="filtrarProductos()">Buscar</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="categorias" class="seccion-categorias">
+        <h2>Categorías populares</h2>
+        <div class="categorias-grid" id="categorias-grid">
+            <button onclick="filtrarCategoria('Todas')" class="categoria-item categoria-activa" data-categoria="Todas">Todas</button>
+        </div>
+    </section>
+
+    <main id="productos" class="productos-seccion">
+        <div class="seccion-titulo">
+            <h2>Catálogo de productos</h2>
+            <p>Selecciona los artículos que necesitas para tu próximo proyecto. Este inventario viene directo del sistema (clases Producto / Ferretería en Python).</p>
+        </div>
+        <div class="grid-productos" id="lista-productos">
+            <p class="mensaje-vacio">Cargando productos...</p>
+        </div>
+    </main>
+
+    <section id="nosotros" class="seccion-nosotros">
+        <div class="nosotros-contenido">
+            <div>
+                <h2>Ferretería El Progreso</h2>
+                <p>Somos tu ferretería de confianza con más de 15 años atendiendo proyectos residenciales e industriales. Ofrecemos asesoría experta y stock de marcas reconocidas.</p>
+                <ul>
+                    <li>Atención personalizada</li>
+                    <li>Precios competitivos</li>
+                    <li>Productos de calidad</li>
+                </ul>
+            </div>
+            <img src="https://images.unsplash.com/photo-1517256064527-09c73fc73e50?auto=format&fit=crop&w=800&q=80" alt="Ferretería" />
+        </div>
+    </section>
+
+    <section id="contacto" class="seccion-contacto">
+        <h2>Contacto</h2>
+        <div class="contacto-grid">
+            <div class="contacto-info">
+                <p><strong>Dirección:</strong> Barrio La Granja, Tegucigalpa, Honduras</p>
+                <p><strong>Teléfono:</strong> +504 2222-3333</p>
+                <p><strong>Email:</strong> pedidos@ferreteriaelprogreso.com</p>
+                <p><strong>Horario:</strong> Lun - Vie 7:00 - 18:00</p>
+            </div>
+            <form onsubmit="enviarMensaje(event)">
+                <input type="text" id="nombre" placeholder="Nombre" required>
+                <input type="email" id="email" placeholder="Correo electrónico" required>
+                <textarea id="mensaje" rows="4" placeholder="¿En qué te podemos ayudar?" required></textarea>
+                <button type="submit" class="btn-enviar">Enviar mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Ferretería El Progreso. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- MODAL CARRITO -->
+    <div id="modal-carrito" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarCarrito()">&times;</span>
+            <h3>Tu carrito de compras</h3>
+            <div id="items-carrito" class="items-carrito"></div>
+            <p class="total-texto">Total: L. <span id="total-precio">0.00</span></p>
+            <div class="modal-acciones">
+                <button class="btn-pagar" onclick="confirmarPedido()">Confirmar pedido</button>
+                <button class="btn-cerrar" onclick="cerrarCarrito()">Seguir comprando</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL FACTURA -->
+    <div id="modal-factura" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarFactura()">&times;</span>
+            <h3>Factura</h3>
+            <div id="detalle-factura" class="items-carrito"></div>
+            <p class="total-texto">Total general: L. <span id="factura-total">0.00</span></p>
+            <div class="modal-acciones">
+                <button class="btn-cerrar" onclick="cerrarFactura()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANEL DE ADMINISTRACION -->
+    <div id="modal-admin" class="modal">
+        <div class="modal-contenido modal-admin-contenido">
+            <span class="cerrar" onclick="cerrarAdmin()">&times;</span>
+            <h3>Panel de administración</h3>
+
+            <div class="admin-tabs">
+                <button class="admin-tab admin-tab-activa" data-tab="inventario" onclick="cambiarTabAdmin('inventario')">Inventario</button>
+                <button class="admin-tab" data-tab="ventas" onclick="cambiarTabAdmin('ventas')">Ventas</button>
+                <button class="admin-tab" data-tab="usuarios" onclick="cambiarTabAdmin('usuarios')">Usuarios</button>
+            </div>
+
+            <!-- TAB INVENTARIO -->
+            <div class="admin-panel" id="tab-inventario">
+                <h4>Agregar producto</h4>
+                <form id="form-producto" class="admin-form" onsubmit="agregarProducto(event)">
+                    <input type="text" id="p-codigo" placeholder="Código" required>
+                    <input type="text" id="p-nombre" placeholder="Nombre" required>
+                    <input type="text" id="p-categoria" placeholder="Categoría" required>
+                    <input type="number" id="p-precio" placeholder="Precio (L.)" step="0.01" min="0" required>
+                    <input type="number" id="p-stock" placeholder="Stock inicial" min="0" required>
+                    <input type="text" id="p-descripcion" placeholder="Descripción (opcional)">
+                    <input type="text" id="p-imagen" placeholder="URL de imagen (opcional)">
+                    <button type="submit" class="btn-enviar">Agregar producto</button>
+                </form>
+                <p id="p-mensaje" class="admin-mensaje"></p>
+
+                <h4>Entrada de inventario</h4>
+                <form id="form-entrada" class="admin-form admin-form-inline" onsubmit="entradaInventario(event)">
+                    <input type="text" id="e-codigo" placeholder="Código del producto" required>
+                    <input type="number" id="e-cantidad" placeholder="Cantidad a agregar" min="1" required>
+                    <button type="submit" class="btn-enviar">Actualizar stock</button>
+                </form>
+                <p id="e-mensaje" class="admin-mensaje"></p>
+
+                <h4>Inventario actual</h4>
+                <div class="admin-tabla-wrap">
+                    <table class="admin-tabla" id="tabla-inventario">
+                        <thead>
+                            <tr><th>Código</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB VENTAS -->
+            <div class="admin-panel admin-panel-oculto" id="tab-ventas">
+                <h4>Reporte de ventas</h4>
+                <div class="admin-tabla-wrap">
+                    <table class="admin-tabla" id="tabla-ventas">
+                        <thead>
+                            <tr><th>Producto</th><th>Cantidad</th><th>Subtotal</th><th>ISV</th><th>Total</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <p class="total-texto">Total vendido: L. <span id="ventas-total">0.00</span></p>
+            </div>
+
+            <!-- TAB USUARIOS -->
+            <div class="admin-panel admin-panel-oculto" id="tab-usuarios">
+                <h4>Registrar usuario</h4>
+                <form id="form-usuario" class="admin-form admin-form-inline" onsubmit="agregarUsuario(event)">
+                    <select id="u-tipo" required>
+                        <option value="administrador">Administrador</option>
+                        <option value="cajero">Cajero</option>
+                    </select>
+                    <input type="text" id="u-nombre" placeholder="Nombre" required>
+                    <button type="submit" class="btn-enviar">Registrar</button>
+                </form>
+                <p id="u-mensaje" class="admin-mensaje"></p>
+
+                <h4>Usuarios registrados</h4>
+                <div class="admin-tabla-wrap">
+                    <table class="admin-tabla" id="tabla-usuarios">
+                        <thead>
+                            <tr><th>Nombre</th><th>Tipo</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

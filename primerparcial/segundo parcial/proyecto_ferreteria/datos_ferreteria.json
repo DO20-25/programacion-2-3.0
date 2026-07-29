@@ -1,0 +1,47 @@
+{
+    "productos": [
+        {
+            "codigo": "001",
+            "nombre": "Martillo",
+            "categoria": "Herramientas",
+            "precio": 150.0,
+            "stock": 20,
+            "descripcion": "",
+            "imagen": ""
+        },
+        {
+            "codigo": "002",
+            "nombre": "Pintura Blanca",
+            "categoria": "Pinturas",
+            "precio": 350.0,
+            "stock": 15,
+            "descripcion": "",
+            "imagen": ""
+        },
+        {
+            "codigo": "003",
+            "nombre": "Cemento",
+            "categoria": "Materiales",
+            "precio": 220.0,
+            "stock": 30,
+            "descripcion": "",
+            "imagen": ""
+        },
+        {
+            "codigo": "0245",
+            "nombre": "llave stilson",
+            "categoria": "herramienta de presion",
+            "precio": 230.0,
+            "stock": 35,
+            "descripcion": "",
+            "imagen": ""
+        }
+    ],
+    "usuarios": [
+        {
+            "nombre": "manuel",
+            "tipo": "Administrador"
+        }
+    ],
+    "ventas": []
+}
